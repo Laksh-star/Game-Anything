@@ -1,0 +1,220 @@
+{
+  "id": "final-cut",
+  "title": "Final Cut: Studio Season",
+  "titleZh": "最终剪辑：制片季",
+  "subtitle": "Three release slots. One studio to keep alive.",
+  "domain": "Film production and distribution economics",
+  "knowledgeGoal": "Greenlight films based on market fit, then balance studio receipts, marketing costs and audience reach across distinct release routes.",
+  "genre": "Turn-based studio management",
+  "minutes": 5,
+  "entry": "game/index.html",
+  "version": "0.1.0",
+  "engine": "plain",
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "i18n": {
+    "locales": [
+      "en",
+      "zh-CN"
+    ],
+    "default": "en",
+    "dir": "game/i18n"
+  },
+  "notext": {
+    "textDriven": true
+  },
+  "world": {
+    "layout": "non-spatial"
+  },
+  "ux": {
+    "loss": "event"
+  },
+  "onboarding": {
+    "firstAction": "spectacle"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "greenlight",
+            "release"
+          ]
+        },
+        "cash": {
+          "type": "integer"
+        },
+        "reach": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "reachTarget": {
+          "type": "integer"
+        },
+        "booking": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "enum": [
+                "holiday",
+                "rival",
+                "festival",
+                "family"
+              ]
+            },
+            "wide": {
+              "type": "integer"
+            },
+            "films": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "genre": {
+                    "enum": [
+                      "spectacle",
+                      "crowd",
+                      "indie"
+                    ]
+                  },
+                  "cost": {
+                    "type": "integer"
+                  },
+                  "fit": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "maxItems": 3
+            }
+          }
+        },
+        "film": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "genre": {
+                "enum": [
+                  "spectacle",
+                  "crowd",
+                  "indie"
+                ]
+              },
+              "cost": {
+                "type": "integer"
+              },
+              "fit": {
+                "type": "integer"
+              },
+              "buzz": {
+                "type": "integer"
+              }
+            }
+          },
+          "maxItems": 1
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "enum": [
+                  "wide",
+                  "platform",
+                  "stream"
+                ]
+              },
+              "spend": {
+                "type": "integer"
+              },
+              "split": {
+                "type": "number"
+              },
+              "gross": {
+                "type": "integer"
+              },
+              "swing": {
+                "type": "integer"
+              },
+              "fixed": {
+                "type": "integer"
+              },
+              "reach": {
+                "type": "integer"
+              }
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    },
+    "actionSpace": {
+      "spectacle": {},
+      "crowd": {},
+      "indie": {},
+      "wide": {},
+      "platform": {},
+      "stream": {},
+      "pass": {},
+      "shelve": {}
+    },
+    "tasks": {
+      "difficulties": [
+        0,
+        1,
+        2
+      ],
+      "defaultDifficulty": 1,
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "studio-slate-finance",
+        "description": "Read public market signals, choose an affordable project, then compare release forecasts and their effects on whole-season profit and reach.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            0,
+            1,
+            2
+          ],
+          "metrics": [
+            "success",
+            "score",
+            "cash",
+            "reach"
+          ]
+        },
+        "leakCheck": "Change future market draws and hidden RNG without changing current public information."
+      }
+    ]
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  }
+}

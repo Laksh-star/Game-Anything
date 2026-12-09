@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "cjk.css",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://github.com/notofonts/noto-cjk/tree/Sans2.004",
+        "author": "Adobe and Noto CJK contributors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+        "sha256": "75fdeef70a05042782d0a59949473ca1755f0e319c0496253957ae28b7afe773",
+        "notes": "Renamed WOFF subset embedded in CSS for offline use."
+      }
+    },
+    {
+      "path": "OFL-Noto-CJK.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://github.com/notofonts/noto-cjk/tree/Sans2.004",
+        "author": "Adobe and Noto CJK contributors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/LICENSE",
+        "sha256": "af55b908a0ccf969b7bdd0e6cac6f4866a7ed0d1aeb9c7b29516ca0d24422981",
+        "notes": "SIL Open Font License and upstream copyright notice."
+      }
+    }
+  ]
+}

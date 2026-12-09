@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "player": "Movie fans learning how a producer makes slate and distribution decisions.",
+  "goal": "Choose a slate and release deals that meet both board goals after netting real costs from studio receipts.",
+  "rules": [
+    {"id":"K1","kind":"skill","statement":"Match production risk to the audience opportunity before committing money.","source":"Final Cut design/rulebook.md, Studio season accounting","boundary":"fictionalised","boundaryNote":"The calendar and market-fit scores are fictional signals rather than industry forecasts.","misconception":"Higher production cost always buys better odds.","dependsOn":[],"verification":"game/rules.js: booking() and tags()"},
+    {"id":"K2","kind":"skill","statement":"A competing opening can make a selective run preferable to a wide release.","source":"Final Cut design/rulebook.md, Studio season accounting","boundary":"fictionalised","boundaryNote":"A fixed gross penalty represents losing prime shows in the tentpole collision slot.","misconception":"More booked screens always guarantee better economics.","dependsOn":["K1"],"verification":"Seed 42, slot one: compare wide and selective quotes after greenlighting indie."},
+    {"id":"K3","kind":"skill","statement":"A fixed fee limits box-office downside, at the cost of upside and control of rights.","source":"Final Cut design/rulebook.md, Studio season accounting","boundary":"fictionalised","boundaryNote":"The sample streaming deal transfers the rights outright; real windows and ownership are negotiable.","misconception":"A weak screening should always be met with a bigger marketing spend.","dependsOn":[],"verification":"game/rules.js: forecast() and settlement()"}
+  ]
+}
