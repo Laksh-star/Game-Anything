@@ -1,7 +1,10 @@
-# Studio season accounting
+# Final Cut rulebook (design assumptions)
 
-- Money is integer ₹ crore. Reach is a game index, not audience headcount.
-- A greenlight debits production immediately. A screening gives a seeded word-of-mouth signal from −2 to +2. Production is a sunk cost when choosing distribution.
-- A theatrical deal debits launch spend, takes the studio share of realized ticket gross (rounded), then credits retained-library income. Wide and selective have different sample deal terms, costs and uncertainty. A streaming buyout pays a fixed fee without launch spend and transfers library rights. These are fictional term sheets, not universal revenue splits.
-- Film profit = studio ticket receipts + library income or buyout fee − production − launch spend. The cash meter already includes money spent on production. Audience reach is a separate season objective; a low-risk release is not always enough.
-- Passing preserves cash. Shelving loses the film's production cost and earns no revenue or reach. The board scores the season after the third slot.
+All amounts are fictional, integer ₹ crore; audience is an index. These are simplified teaching rules, not industry benchmarks.
+
+- **Season:** 8 films. Win by earning the board's studio-point target (7 / 9 / 11 by difficulty). A streaming release that finds its audience earns 1 point; a theatrical release that keeps sequel rights earns 2.
+- **Cash runway** carries between films. Hitting ₹0 mid-release ends that film unpaid.
+- **Deals (K5):** Streaming pre-sale pays ₹3 cr up front, +₹1 cr on success, rights sold. Theatrical spends ₹3 cr every release week, pays ₹11 cr box office after a successful run, rights kept, and needs 2 more audience.
+- **Weekly events and their answers:** Rival blockbuster → pull back to fewer screens (K1). Cold reviews → sell early to a streamer (K2). Payroll due → draw a presale advance, ₹1 cr fee (K3). Strong word of mouth → expand screens and ads (K4).
+- **Wrong answers** cost ₹2 cr or more; burning ads into the wrong week and missed payroll add penalties. A half-measure wins a little audience and costs ₹1 cr.
+- **Rewards** after a hit: a distribution partner (stronger right calls), a credit line (more starting cash), or sharpening one card.

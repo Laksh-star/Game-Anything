@@ -1,0 +1,35 @@
+[
+  {
+    "id": "opening",
+    "beat": "opening",
+    "layout": "game/scene.js",
+    "threat": 8,
+    "rewardPool": [
+      "impact-relic",
+      "condition-relic",
+      "tool-upgrade"
+    ]
+  },
+  {
+    "id": "ascent",
+    "beat": "ascent",
+    "layout": "game/scene.js",
+    "threat": 9,
+    "rewardPool": [
+      "impact-relic",
+      "condition-relic",
+      "tool-upgrade"
+    ]
+  },
+  {
+    "id": "finale",
+    "beat": "finale",
+    "layout": "game/scene.js",
+    "threat": 10,
+    "rewardPool": [
+      "impact-relic",
+      "condition-relic",
+      "tool-upgrade"
+    ]
+  }
+]

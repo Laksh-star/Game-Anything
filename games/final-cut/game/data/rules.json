@@ -1,0 +1,43 @@
+{
+  "rounds": 8,
+  "browserTier": 2,
+  "health": [
+    12,
+    8,
+    7
+  ],
+  "targets": [
+    3,
+    9,
+    11
+  ],
+  "counters": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "near": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "cost": [
+    1,
+    0,
+    1,
+    2
+  ],
+  "integrity": 7,
+  "strike": 3,
+  "financingFee": 1,
+  "beats": 4,
+  "family": "card-roguelite",
+  "advance": 3,
+  "streamBonus": 1,
+  "boxOffice": 11,
+  "weeklyBurn": 3,
+  "cashCap": 16,
+  "safeReserve": 13
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "impact-relic",
+    "weight": 1,
+    "effect": "impact",
+    "power": 1
+  },
+  {
+    "id": "condition-relic",
+    "weight": 1,
+    "effect": "condition",
+    "power": 1
+  },
+  {
+    "id": "tool-upgrade",
+    "weight": 1,
+    "effect": "upgrade",
+    "power": 1
+  }
+]

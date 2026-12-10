@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "frozen": true,
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "template",
+      "text": "The named first action advances the live rules and succeeds.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "card-0"
+        ],
+        "expect": "st === \"playing\" && s.turn === 1 && s.ok"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "template",
+      "text": "A newcomer can understand the goal and first action on the opening screen in both locales.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "template",
+      "text": "Play on both screen sizes, reach an ending, and resume a paused run.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "text": "Always choosing the theatrical deal does not reliably win at the default difficulty; the cash-aware choice does.",
+      "check": {
+        "kind": "play"
+      },
+      "assumed": true
+    }
+  ],
+  "userWords": "https://github.com/Laksh-star/Game-Anything here is a fork of this repo,  create a unique game on movie business and create a draft PR\n[playable feedback] ok the game looks way too simple and not sure what it is teaching the user?\n[playable feedback] ok give me an overview of what the repo offers and if our game uses all of its features...right now it sill hs a simple webpage feel...or may be we pciekd the wrong topic\n[playable feedback] ok go ahead and once done map to the features again"
+}

@@ -1,178 +1,245 @@
 {
   "id": "final-cut",
   "title": "Final Cut: Studio Season",
-  "titleZh": "最终剪辑：制片季",
-  "subtitle": "Three release slots. One studio to keep alive.",
-  "domain": "Film production and distribution economics",
-  "knowledgeGoal": "Greenlight films based on market fit, then balance studio receipts, marketing costs and audience reach across distinct release routes.",
-  "genre": "Turn-based studio management",
-  "minutes": 5,
-  "entry": "game/index.html",
   "version": "0.1.0",
   "engine": "plain",
-  "platforms": [
-    "desktop",
-    "phone"
-  ],
-  "orientation": "any",
+  "genre": "card roguelite (studio release slate)",
+  "workflow": "roguelite-run",
+  "entry": "game/index.html",
+  "domain": "Film distribution and studio cash flow: release windows against tentpoles, stop-loss on weak word of mouth, financing payroll ahead of receipts, scaling into strong word of mouth, and when to keep sequel rights",
+  "knowledgeGoal": "Answer each release week with the move its market event calls for, and choose between a streaming pre-sale and a theatrical release with sequel rights according to whether the studio’s cash runway can carry the weekly spend until box office arrives.",
+  "minutes": 8,
   "viewport": {
     "width": 1280,
     "height": 800
   },
-  "i18n": {
-    "locales": [
-      "en",
-      "zh-CN"
+  "look": {
+    "dimension": "2.5d",
+    "style": "paper-cut",
+    "stylisation": "Cut edges, folded joints and grounded figures in a shallow stage. Set a paper lantern in its stand to unfold the backdrop.",
+    "palette": [
+      "#dbbd93",
+      "#f7e6c3",
+      "#382d31",
+      "#a1432f",
+      "#fff0cc",
+      "#863c43",
+      "#4f6555",
+      "#796e7a",
+      "#26242e",
+      "#b78961"
     ],
-    "default": "en",
-    "dir": "game/i18n"
+    "camera": "Fixed front-facing cutaway. A near bench and higher receiving stand frame a clear diagonal under the actor’s feet.",
+    "conceit": "Paper-Cut Theatre"
   },
-  "notext": {
-    "textDriven": true
+  "art": {
+    "line": "open"
   },
-  "world": {
-    "layout": "non-spatial"
-  },
-  "ux": {
-    "loss": "event"
+  "templateStyle": {
+    "pack": "paper-cut-theatre",
+    "version": 1,
+    "status": "preview"
   },
   "onboarding": {
-    "firstAction": "spectacle"
+    "firstAction": "card-0"
+  },
+  "firstlook": {
+    "en": {
+      "about": [
+        "running a film studio",
+        "releasing films",
+        "movie business",
+        "film distribution",
+        "a film studio card game"
+      ],
+      "goal": [
+        "release 8 films and earn the studio points",
+        "earn studio points before the season ends",
+        "keep cash above zero",
+        "release eight films"
+      ],
+      "firstAction": [
+        "pull back to fewer screens",
+        "fewer screens",
+        "pull back"
+      ],
+      "confirmed": [
+        "you dodged the crowd",
+        "kept your shows"
+      ],
+      "nextAction": [
+        "draw the presale advance",
+        "presale advance",
+        "pay payroll"
+      ]
+    },
+    "zh-CN": {
+      "about": [
+        "经营电影公司",
+        "电影发行",
+        "电影生意",
+        "制片公司卡牌游戏"
+      ],
+      "goal": [
+        "上映 8 部影片拿到制片积分",
+        "保持现金不归零",
+        "拿到制片积分"
+      ],
+      "firstAction": [
+        "缩减影厅",
+        "先缩减影厅"
+      ],
+      "confirmed": [
+        "避开了人潮",
+        "场次保住了"
+      ],
+      "nextAction": [
+        "提取预售款",
+        "发工资"
+      ]
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "opening-card-0",
+        "seed": 1,
+        "prefix": [],
+        "action": "card-0"
+      },
+      {
+        "id": "opening-card-1",
+        "seed": 1,
+        "prefix": [],
+        "action": "card-1"
+      },
+      {
+        "id": "opening-card-2",
+        "seed": 1,
+        "prefix": [],
+        "action": "card-2"
+      },
+      {
+        "id": "opening-card-3",
+        "seed": 1,
+        "prefix": [
+          "card-0"
+        ],
+        "action": "card-3"
+      }
+    ]
+  },
+  "i18n": {
+    "default": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
   },
   "env": {
     "version": 1,
     "observationSpace": {
       "type": "object",
       "properties": {
-        "slot": {
+        "round": {
           "type": "integer"
         },
-        "phase": {
-          "enum": [
-            "greenlight",
-            "release"
-          ]
-        },
-        "cash": {
+        "good": {
           "type": "integer"
         },
-        "reach": {
+        "bad": {
           "type": "integer"
         },
         "target": {
           "type": "integer"
         },
-        "reachTarget": {
+        "enemy": {
           "type": "integer"
         },
-        "booking": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "enum": [
-                "holiday",
-                "rival",
-                "festival",
-                "family"
-              ]
-            },
-            "wide": {
-              "type": "integer"
-            },
-            "films": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "genre": {
-                    "enum": [
-                      "spectacle",
-                      "crowd",
-                      "indie"
-                    ]
-                  },
-                  "cost": {
-                    "type": "integer"
-                  },
-                  "fit": {
-                    "type": "integer"
-                  }
-                }
-              },
-              "maxItems": 3
-            }
+        "hp": {
+          "type": "integer"
+        },
+        "intent": {
+          "type": "integer"
+        },
+        "beat": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "integer"
+        },
+        "hazard": {
+          "type": "integer"
+        },
+        "banked": {
+          "type": "integer"
+        },
+        "energy": {
+          "type": "integer"
+        },
+        "draw": {
+          "type": "integer"
+        },
+        "discard": {
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "route",
+            "fight",
+            "reward"
+          ]
+        },
+        "hand": {
+          "type": "array",
+          "items": {
+            "type": "integer"
           }
         },
-        "film": {
+        "deck": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "genre": {
-                "enum": [
-                  "spectacle",
-                  "crowd",
-                  "indie"
-                ]
-              },
-              "cost": {
-                "type": "integer"
-              },
-              "fit": {
-                "type": "integer"
-              },
-              "buzz": {
-                "type": "integer"
-              }
-            }
-          },
-          "maxItems": 1
+            "type": "integer"
+          }
         },
-        "quotes": {
+        "relic": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "enum": [
-                  "wide",
-                  "platform",
-                  "stream"
-                ]
-              },
-              "spend": {
-                "type": "integer"
-              },
-              "split": {
-                "type": "number"
-              },
-              "gross": {
-                "type": "integer"
-              },
-              "swing": {
-                "type": "integer"
-              },
-              "fixed": {
-                "type": "integer"
-              },
-              "reach": {
-                "type": "integer"
-              }
-            }
-          },
-          "maxItems": 3
+            "type": "integer"
+          }
+        },
+        "reserve": {
+          "type": "integer"
         }
       }
     },
     "actionSpace": {
-      "spectacle": {},
-      "crowd": {},
-      "indie": {},
-      "wide": {},
-      "platform": {},
-      "stream": {},
-      "pass": {},
-      "shelve": {}
+      "card-0": {},
+      "card-1": {},
+      "card-2": {},
+      "card-3": {},
+      "route-0": {},
+      "route-1": {},
+      "draft-0": {},
+      "draft-1": {},
+      "wait": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
     },
     "tasks": {
       "difficulties": [
@@ -180,7 +247,10 @@
         1,
         2
       ],
-      "defaultDifficulty": 1,
+      "defaultDifficulty": 2,
+      "scenarios": [
+        "solo"
+      ],
       "splits": {
         "train": {
           "from": 100000,
@@ -189,32 +259,30 @@
         "heldout": {
           "from": 400000,
           "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
         }
       }
     },
     "capabilities": [
       {
-        "id": "studio-slate-finance",
-        "description": "Read public market signals, choose an affordable project, then compare release forecasts and their effects on whole-season profit and reach.",
+        "id": "release-slate-cashflow",
+        "description": "Answer visible weekly market events on a film release and choose distribution deals so the studio keeps cash above zero while earning studio points; theatrical releases keep sequel rights but burn cash weekly until box office arrives.",
         "eval": {
           "split": "heldout",
-          "difficulties": [
-            0,
-            1,
-            2
-          ],
+          "scenario": "solo",
           "metrics": [
-            "success",
-            "score",
-            "cash",
-            "reach"
+            "verified success",
+            "successful rounds"
           ]
         },
-        "leakCheck": "Change future market draws and hidden RNG without changing current public information."
+        "leakCheck": "Change unrevealed future films, events and RNG while keeping the current film and week visible."
       }
     ]
   },
-  "baselines": {
-    "informed": "agents/informed.mjs"
+  "style": {
+    "pack": "paper-cut-theatre"
   }
 }

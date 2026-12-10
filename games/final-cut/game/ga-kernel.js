@@ -555,5 +555,5 @@ window.GAKernel = (function browserKernel(makeKernel, tasks, { createEpisodeRese
       else resetState(options);
     };
   });
-})(window.GAKernel, JSON.parse("{\"difficulties\":[0,1,2],\"defaultDifficulty\":1,\"splits\":{\"train\":{\"from\":100000,\"to\":199999},\"heldout\":{\"from\":400000,\"to\":499999}}}"), { createEpisodeReset, isRecord });
+})(window.GAKernel, JSON.parse("{\"difficulties\":[0,1,2],\"defaultDifficulty\":2,\"scenarios\":[\"solo\"],\"splits\":{\"train\":{\"from\":100000,\"to\":199999},\"heldout\":{\"from\":400000,\"to\":499999},\"showcase\":{\"from\":700000,\"to\":709999}}}"), { createEpisodeReset, isRecord });
 })();
