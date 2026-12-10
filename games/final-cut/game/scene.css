@@ -17,3 +17,5 @@
 #objects .action-sub,#objects .card-matchup{font-size:18px !important}
 
 #ready .subtitle{margin:.2em 0 .6em;font-style:italic}
+
+#mast .goal,#mast .subtitle{color:#f7e6c3;text-shadow:0 1px 3px #1d1820}
