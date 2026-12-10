@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "opening",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "newConcepts": [
+        "Read the marquee: each week's market event has a matching move",
+        "Payroll comes due before box office"
+      ],
+      "rules": [
+        "K1",
+        "K3"
+      ],
+      "goal": "Get the first film through its four weeks without running out of cash."
+    },
+    {
+      "id": "ascent",
+      "kind": "practise",
+      "intendedDifficulty": 1,
+      "newConcepts": [
+        "Cut losses on cold reviews; scale into strong word of mouth",
+        "Theatrical keeps sequel rights but burns cash every week"
+      ],
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5"
+      ],
+      "goal": "Pick deals your cash runway can carry while answering each week."
+    },
+    {
+      "id": "finale",
+      "kind": "climax",
+      "intendedDifficulty": 3,
+      "newConcepts": [],
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5"
+      ],
+      "goal": "Reach the board's studio-point target before the eighth film closes."
+    }
+  ]
+}

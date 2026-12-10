@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "player": "Film fans and first-time producers who have never run a release.",
+  "goal": "Answer each release week with the move its market event calls for, and choose between a streaming pre-sale and a theatrical release with sequel rights according to whether the studio’s cash runway can carry the weekly spend until box office arrives.",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "When a rival blockbuster opens the same week, pull back to fewer screens or shift the window instead of competing for every screen.",
+      "misconception": "More screens always means more box office, even against a tentpole.",
+      "source": "Package design/rulebook.md, rule K1. Simplified design assumption about release-window competition; not a measured industry figure.",
+      "boundary": "simplified",
+      "dependsOn": [],
+      "mechanic": "Rival blockbuster week: Pull back wins audience at no cash cost; expanding loses ₹3 cr or more.",
+      "verification": "game/data/domain.source.txt apply(): event 0 countered by ability 0.",
+      "boundaryNote": "Fictional ₹ crore amounts and an audience index; one release week is one turn; four event types stand in for a much wider market. Teaches direction of the decision, not industry rates."
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "When reviews and word of mouth are cold, cut losses by selling early to a streamer rather than spending more on advertising.",
+      "misconception": "A weak film can be rescued by spending more on ads (sunk-cost thinking).",
+      "source": "Package design/rulebook.md, rule K2. Simplified design assumption.",
+      "boundary": "simplified",
+      "dependsOn": [],
+      "mechanic": "Cold reviews week: Sell early wins audience; expanding into it burns the most cash.",
+      "verification": "domain.source.txt apply(): event 1 countered by ability 1; ability 3 adds +1 loss.",
+      "boundaryNote": "Fictional ₹ crore amounts and an audience index; one release week is one turn; four event types stand in for a much wider market. Teaches direction of the decision, not industry rates."
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "Payroll comes due before ticket receipts arrive, so finance the gap (a presale advance) even though it costs a fee.",
+      "misconception": "A profitable film will cover payroll on its own; financing fees are always a waste.",
+      "source": "Package design/rulebook.md, rule K3. Simplified cash-timing model.",
+      "boundary": "simplified",
+      "dependsOn": [],
+      "mechanic": "Payroll week: the advance costs ₹1 cr fee; any other move costs payroll penalties.",
+      "verification": "domain.source.txt apply(): event 2, financingFee vs +1 missed-payroll penalty.",
+      "boundaryNote": "Fictional ₹ crore amounts and an audience index; one release week is one turn; four event types stand in for a much wider market. Teaches direction of the decision, not industry rates."
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "statement": "When word of mouth is strong, expand screens and advertising to scale into demand.",
+      "misconception": "Play it safe and hold spending even when demand is clearly there.",
+      "source": "Package design/rulebook.md, rule K4. Simplified design assumption.",
+      "boundary": "simplified",
+      "dependsOn": [],
+      "mechanic": "Strong word of mouth week: Expand wins the most audience.",
+      "verification": "domain.source.txt apply(): event 3 countered by ability 3.",
+      "boundaryNote": "Fictional ₹ crore amounts and an audience index; one release week is one turn; four event types stand in for a much wider market. Teaches direction of the decision, not industry rates."
+    },
+    {
+      "id": "K5",
+      "kind": "skill",
+      "statement": "Keep sequel rights with a theatrical release only when the studio's cash runway can carry the weekly spend until box office arrives; otherwise take the streaming pre-sale.",
+      "misconception": "Always keep the rights; or always take the guaranteed money.",
+      "source": "Package design/rulebook.md, rule K5. Simplified deal model: ₹3 cr pre-sale now and 1 point, or ₹3 cr per week and ₹11 cr box office later and 2 points.",
+      "boundary": "simplified",
+      "dependsOn": [
+        "K3"
+      ],
+      "mechanic": "Route choice between films; theatrical with low reserve risks running out of cash mid-release.",
+      "verification": "domain.source.txt tags(): route-1 follows K5 when reserve ≥ safeReserve (₹13 cr).",
+      "boundaryNote": "Fictional ₹ crore amounts and an audience index; one release week is one turn; four event types stand in for a much wider market. Teaches direction of the decision, not industry rates."
+    }
+  ]
+}
