@@ -10,7 +10,7 @@
         "author": "Adobe and Noto CJK contributors",
         "license": "OFL-1.1",
         "downloadUrl": "https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
-        "sha256": "75fdeef70a05042782d0a59949473ca1755f0e319c0496253957ae28b7afe773",
+        "sha256": "b7b4de2786feaa059a55a9a530e354eb8c965d0a83ba488161a5cb57e30d7ec3",
         "notes": "Renamed WOFF subset embedded in CSS for offline use."
       }
     },
